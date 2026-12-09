@@ -2,7 +2,7 @@
 #!desc=小蚕霸王餐自动任务，打开软件获取 token 后及时关闭。
 #!arguments=定时任务:27 8 * * *,禁用脚本:小蚕霸王餐获取Token,禁用MITM:hostname
 #!arguments-desc=定时任务：Cron表达式，默认每日 8:27 执行。\n\n禁用脚本：禁用获取授权脚本，输入 # 表示禁用。\n\n禁用MITM：禁用MITM主机名，输入 # 表示禁用。
-#!category=🎈 Bingo
+#!category=memory
 #!system=ios
 
 [Script]

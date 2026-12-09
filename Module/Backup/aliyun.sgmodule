@@ -2,7 +2,7 @@
 #!desc=阿里云盘每日自动签到，打开阿里云盘自动获取 Cookie ，填写模块参数可禁用脚本。
 #!arguments=定时签到:0 10 0 * * ?,禁用脚本:阿里云盘签到cookie,禁用MITM:hostname
 #!arguments-desc=定时签到：Cron表达式，默认每日 0:10 执行。\n\n禁用脚本：禁用获取授权脚本，输入 # 表示禁用。\n\n禁用MITM：禁用MITM主机名，输入 # 表示禁用。
-#!category=🎈 Bingo
+#!category=memory
 #!system=ios
 
 [Script]

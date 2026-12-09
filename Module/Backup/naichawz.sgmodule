@@ -2,7 +2,7 @@
 #!desc=1.打开小程序,收录小程序任务或更新token 2.手动完成一次签到,收录活动id，填写模块参数可禁用脚本。
 #!arguments=定时签到:31 10 * * *,禁用脚本:奶茶王子获取token,禁用MITM:hostname
 #!arguments-desc=定时签到：Cron表达式，默认每日 10:31 执行。\n\n禁用脚本：禁用获取授权脚本，输入 # 表示禁用。\n\n禁用MITM：禁用MITM主机名，输入 # 表示禁用。
-#!category=🎈 Bingo
+#!category=memory
 #!system=ios
 
 [Script]

@@ -1,6 +1,6 @@
 #!name=自动提取美团发票
 #!desc=捕获美团发票 PNG 链接并发送通知以便保存到相册
-#!category=🎈 Bingo
+#!category=memory
 #!system=ios
 
 [Script]

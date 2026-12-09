@@ -1,6 +1,6 @@
 #!name=CamScanner
 #!desc=CamScanner VIP Unlock
-#!category=🎈 Bingo
+#!category=memory
 
 [Script]
 CamScanner = type=http-response,pattern=https:\/\/(api|api-cs)(-cn)?\.intsig\.net\/purchase\/cs\/query_property\?,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/Shallowhave/Surge/main/Script/CamScanner.js,binary-body-mode=0

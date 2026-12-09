@@ -1,6 +1,6 @@
 #!name=AgentRouter 签到
 #!desc=AgentRouter 每日自动登录签到，查看奖励、余额与累计消耗。首次使用前请在 BoxJS「AgentRouter 签到」填写账号和密码。
-#!category=🎈 Bingo
+#!category=memory
 #!system=ios
 
 [Script]

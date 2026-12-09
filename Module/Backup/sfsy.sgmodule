@@ -2,7 +2,7 @@
 #!desc=顺丰速运 签到、日常任务、会员日、蜂蜜。采蜜任务默认关闭，可在boxjs打开。打开小程序，进入我的页面，点击优惠券页面获取token
 #!arguments=定时签到:30 10 * * *,禁用脚本:顺丰速运获取token,禁用MITM:hostname
 #!arguments-desc=定时签到：Cron表达式，默认每日 10:30 执行。\n\n禁用脚本：禁用获取授权脚本，输入 # 表示禁用。\n\n禁用MITM：禁用MITM主机名，输入 # 表示禁用。
-#!category=🎈 Bingo
+#!category=memory
 #!system=ios
 
 [Script]

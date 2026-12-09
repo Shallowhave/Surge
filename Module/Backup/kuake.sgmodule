@@ -2,7 +2,7 @@
 #!desc=浏览器访问https://pan.quark.cn/ 并登录，如果找不到登录入口，就切换到pc端。登录成功后，提示获取ck成功则可以使用该脚本。
 #!arguments=定时签到:30 10 * * *,禁用脚本:夸克网盘获取token,禁用MITM:hostname
 #!arguments-desc=定时签到：Cron表达式，默认每日 10:30 执行。\n\n禁用脚本：禁用获取授权脚本，输入 # 表示禁用。\n\n禁用MITM：禁用MITM主机名，输入 # 表示禁用。
-#!category=🎈 Bingo
+#!category=memory
 #!system=ios
 
 [Script]

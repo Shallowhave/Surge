@@ -1,6 +1,6 @@
 #!name=自动提取京东发票
 #!desc=捕获京东商品发票 PDF 链接并提供本地 API 供快捷指令读取
-#!category=🎈 Bingo
+#!category=memory
 #!system=ios
 
 [Script]

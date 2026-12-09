@@ -1,6 +1,6 @@
 #!name=小米抽奖
 #!desc=捕获小米商城抽奖活动页的 Cookie 与活动配置，每日 8:30 自动完成签到、分享、浏览任务并用完抽奖次数。首次使用请打开小米商城 App →「狂欢礼」进入抽奖活动页触发捕获。
-#!category=🎈 Bingo
+#!category=memory
 #!system=ios
 
 [MITM]

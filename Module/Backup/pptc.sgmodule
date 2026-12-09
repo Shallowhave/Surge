@@ -2,7 +2,7 @@
 #!desc=PP停车每日自动签到，PP停车App打开获取 Token ，填写模块参数可禁用脚本。
 #!arguments=定时签到:17 7 * * *,禁用脚本:获取PP停车Token,禁用MITM:hostname
 #!arguments-desc=定时签到：Cron表达式，默认每日 7:17 执行。\n\n禁用脚本：禁用获取授权脚本，输入 # 表示禁用。\n\n禁用MITM：禁用MITM主机名，输入 # 表示禁用。
-#!category=🎈 Bingo
+#!category=memory
 #!system=ios
 
 [Script]

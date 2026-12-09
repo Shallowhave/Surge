@@ -2,7 +2,7 @@
 #!desc=歪麦霸王餐：抓取账号（存 wmbwc_data，支持多账号）、查饭票、签到、看视频任务。打开 App 进入「我的」页面即可抓取。
 #!arguments=定时签到:24 8 * * *,禁用脚本:歪麦霸王餐抓取账号,禁用MITM:hostname
 #!arguments-desc=定时签到：Cron表达式，默认每日 8:24 执行。\n\n禁用脚本：禁用抓取账号脚本（type=http-request），输入 # 表示禁用。\n\n禁用MITM：禁用MITM主机名，输入 # 表示禁用。
-#!category=🎈 Bingo
+#!category=memory
 #!system=ios
 
 [Script]

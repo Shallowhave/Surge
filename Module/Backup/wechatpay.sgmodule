@@ -2,7 +2,7 @@
 #!desc=添加重写进入"微信支付有优惠"小程序即可获取 Token，。填写模块参数可禁用脚本。
 #!arguments=定时签到:30 9 * * *,禁用脚本:微付金币²,禁用MITM:hostname
 #!arguments-desc=定时签到：Cron表达式，默认每日 9:30 执行。\n\n禁用脚本：禁用获取授权脚本，输入 # 表示禁用。\n\n禁用MITM：禁用MITM主机名，输入 # 表示禁用。
-#!category=🎈 Bingo
+#!category=memory
 #!system=ios
 
 [Script]
