@@ -1,0 +1,29 @@
+# 更新时间: 2026/10/18 18:07:31
+# 规则数量：当前共 26 条规则
+
+DOMAIN-SUFFIX,app-ads-services.com
+DOMAIN-SUFFIX,app-analytics-services.com
+DOMAIN-SUFFIX,apple.com
+DOMAIN-SUFFIX,eu.org
+DOMAIN-SUFFIX,facebook.com
+DOMAIN-SUFFIX,futunn.com
+DOMAIN-SUFFIX,gmail.com
+DOMAIN-SUFFIX,google.com
+DOMAIN-SUFFIX,googleapis.com
+DOMAIN-SUFFIX,googleusercontent.com
+DOMAIN-SUFFIX,googlevideo.com
+DOMAIN-SUFFIX,gstatic.com
+DOMAIN-SUFFIX,icloud.com
+DOMAIN-SUFFIX,instagram.com
+DOMAIN-SUFFIX,jsdelivr.net
+DOMAIN-SUFFIX,meta.ai
+DOMAIN-SUFFIX,microsoftonline.com
+DOMAIN-SUFFIX,sentry.io
+DOMAIN-SUFFIX,snssdk.com
+DOMAIN-SUFFIX,twimg.com
+DOMAIN-SUFFIX,twitter.com
+DOMAIN-SUFFIX,x.com
+DOMAIN-SUFFIX,youtube.com
+DOMAIN-SUFFIX,ytimg.com
+IP-CIDR,149.154.172.0/22
+IP-CIDR,91.108.56.0/24

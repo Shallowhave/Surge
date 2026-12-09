@@ -1,0 +1,17 @@
+#!name=奶茶王子
+#!desc=1.打开小程序,收录小程序任务或更新token 2.手动完成一次签到,收录活动id，填写模块参数可禁用脚本。
+#!arguments=定时签到:31 10 * * *,禁用脚本:奶茶王子获取token,禁用MITM:hostname
+#!arguments-desc=定时签到：Cron表达式，默认每日 10:31 执行。\n\n禁用脚本：禁用获取授权脚本，输入 # 表示禁用。\n\n禁用MITM：禁用MITM主机名，输入 # 表示禁用。
+#!category=🎈 Bingo
+#!system=ios
+
+[Script]
+奶茶王子 = type=cron,cronexp="{{{定时签到}}}",script-path=https://gist.githubusercontent.com/Sliverkiss/8b4f5487e0f28786c7dec9c7484dcd5e/raw/teaMilk.js,script-update-interval=0
+
+{{{禁用脚本}}} = type=http-response,pattern=^https:\/\/(webapi|webapi2)\.qmai\.cn\/web\/seller\/(oauth\/flash-sale-login|account\/login-minp),requires-body=1,timeout=60,script-path=https://gist.githubusercontent.com/Sliverkiss/8b4f5487e0f28786c7dec9c7484dcd5e/raw/teaMilk.js
+
+{{{禁用脚本}}} = type=http-request,pattern=^https:\/\/(webapi|webapi2|qmwebapi)\.qmai\.cn\/web\/(catering\/integral|cmk-center)\/sign\/(signIn|takePartInSign),requires-body=1,timeout=60,script-path=https://gist.githubusercontent.com/Sliverkiss/8b4f5487e0f28786c7dec9c7484dcd5e/raw/teaMilk.js
+
+
+[MITM]
+{{{禁用MITM}}} = %APPEND% webapi2.qmai.cn,webapi.qmai.cn,qmwebapi.qmai.cn

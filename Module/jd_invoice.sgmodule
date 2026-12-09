@@ -1,0 +1,20 @@
+#!name=自动提取京东发票
+#!desc=捕获京东商品发票 PDF 链接并提供本地 API 供快捷指令读取
+#!category=🎈 Bingo
+#!system=ios
+
+[Script]
+# 从京东发票预览接口响应中提取 PDF
+京东发票接口提取 = type=http-response,pattern=^https:\/\/myivc\.jd\.com\/newIvc\/appFpzz\/appPreviewInvoice\.action,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/Shallowhave/Surge/main/Script/jd_invoice.js,script-update-interval=0
+
+# 兼容直接打开京东商品发票 PDF 时的捕获
+京东发票PDF提取 = type=http-request,pattern=^https:\/\/oss\.cn-north-1\.jcloudcs\.com\/pop-einvoice\/.+\.pdf,requires-body=0,max-size=0,script-path=https://raw.githubusercontent.com/Shallowhave/Surge/main/Script/jd_invoice.js,script-update-interval=0
+
+# 获取发票列表供快捷指令读取
+获取京东发票API = type=http-request,pattern=^http:\/\/jd\.invoice\.local\/get$,requires-body=0,max-size=0,script-path=https://raw.githubusercontent.com/Shallowhave/Surge/main/Script/invoice_api.js,script-update-interval=0,argument=jd_invoices_batch
+
+# 清空发票列表
+清空京东发票API = type=http-request,pattern=^http:\/\/jd\.invoice\.local\/clear$,requires-body=0,max-size=0,script-path=https://raw.githubusercontent.com/Shallowhave/Surge/main/Script/invoice_api.js,script-update-interval=0,argument=jd_invoices_batch
+
+[MITM]
+hostname = %APPEND% myivc.jd.com, oss.cn-north-1.jcloudcs.com

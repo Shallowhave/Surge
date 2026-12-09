@@ -1,0 +1,14 @@
+#!name=奈雪签到
+#!desc=奈雪点单每日自动签到，打开小程序，点击我的，进入签到页面 ，填写模块参数可禁用脚本。
+#!arguments=定时签到:0 9 * * *,禁用脚本:获取奈雪点单Token,禁用MITM:hostname
+#!arguments-desc=定时签到：Cron表达式，默认每日 9:00 执行。\n\n禁用脚本：禁用获取授权脚本，输入 # 表示禁用。\n\n禁用MITM：禁用MITM主机名，输入 # 表示禁用。
+#!category=🎈 Bingo
+#!system=ios
+
+[Script]
+奈雪点单 = type=cron,cronexp="{{{定时签到}}}",script-path=https://gist.githubusercontent.com/Sliverkiss/4d0e9572b99530b7cb0e7298622aa2a9/raw/naixue.js,script-update-interval=0
+
+{{{禁用脚本}}} = type=http-request,pattern=^https:\/\/tm-web\.pin-dao\.cn\/user\/base-userinfo,requires-body=1,timeout=60,script-path=https://gist.githubusercontent.com/Sliverkiss/4d0e9572b99530b7cb0e7298622aa2a9/raw/naixue.js
+
+[MITM]
+{{{禁用MITM}}} = %APPEND% tm-web.pin-dao.cn

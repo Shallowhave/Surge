@@ -1,0 +1,10 @@
+#!name=VideoUrl 
+#!desc=获取 VideoUrl
+#!category=🎈 Bingo
+#!system=ios
+
+[Script]
+获取Videourl = type=http-response, pattern=https://a.yufanai.cn/cloudSports/recordsByPage, requires-body=1, max-size=0, script-path=https://raw.githubusercontent.com/Shallowhave/Surge/main/Script/VideoUrl.js
+
+[MITM]
+hostname = %APPEND% a.yufanai.cn

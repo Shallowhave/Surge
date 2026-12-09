@@ -1,0 +1,519 @@
+{
+  "id": "shallowhave.app.sub",
+  "name": "Shallowhave 脚本订阅",
+  "author": "@Shallowhave",
+  "icon": "https://github.com/Shallowhave.png",
+  "repo": "https://github.com/Shallowhave/Surge",
+  "apps": [
+    {
+      "id": "shallowhave_jdcookie_ql",
+      "name": "京东 Cookie 青龙同步",
+      "keys": [
+        "auto_sync_jdcookie_ql",
+        "jdCookieList",
+        "ql_url",
+        "ql_client_id",
+        "ql_client_secret",
+        "ql_token",
+        "ql_token_expires"
+      ],
+      "descs_html": [
+        "<h4 align=\"center\">京东 Cookie 同步到青龙面板</h4>",
+        "<p style=\"text-align: center;\">💡 支持获取新 Cookie 时自动同步（需配置青龙信息并开启自动同步），也可点击下方按钮手动触发同步</p>",
+        "<h4 align=\"center\">使用说明请查看 <a href=\"https://github.com/Shallowhave/Surge/tree/main/boxjs\">GitHub 文档</a></h4>"
+      ],
+      "settings": [
+        {
+          "id": "auto_sync_jdcookie_ql",
+          "name": "获取后自动同步到青龙",
+          "val": true,
+          "type": "boolean",
+          "desc": "开启后，每次抓取到新 Cookie 时自动同步到青龙面板（默认开启）"
+        },
+        {
+          "id": "ql_url",
+          "name": "青龙面板地址",
+          "val": "",
+          "type": "text",
+          "placeholder": "留空表示用抓包时的商场；例如 G001Z003C0002",
+          "desc": "青龙面板的完整地址，如 http://192.168.1.100:5700"
+        },
+        {
+          "id": "ql_client_id",
+          "name": "青龙 Client ID",
+          "val": "",
+          "type": "text",
+          "placeholder": "请输入 Client ID",
+          "desc": "在青龙面板系统设置-应用设置中创建应用后获取"
+        },
+        {
+          "id": "ql_client_secret",
+          "name": "青龙 Client Secret",
+          "val": "",
+          "type": "text",
+          "placeholder": "请输入 Client Secret",
+          "desc": "在青龙面板系统设置-应用设置中创建应用后获取"
+        },
+        {
+          "id": "jdCookieList",
+          "name": "Cookie 列表",
+          "val": "",
+          "type": "textarea",
+          "autoGrow": true,
+          "rows": 5,
+          "desc": "存储的京东 Cookie 列表，JSON 格式"
+        }
+      ],
+      "scripts": [
+        {
+          "name": "同步 Cookie 到青龙",
+          "script": "https://raw.githubusercontent.com/Shallowhave/Surge/main/Script/jdcookie_ql_sync.js"
+        },
+        {
+          "name": "清空 Cookie 列表",
+          "script": "https://raw.githubusercontent.com/Shallowhave/Surge/main/Script/jdcookie_clear.js"
+        }
+      ],
+      "author": "@byhooi",
+      "repo": "https://github.com/Shallowhave/Surge",
+      "icons": [
+        "https://raw.githubusercontent.com/Shallowhave/Surge/main/icon/jd.png",
+        "https://raw.githubusercontent.com/Shallowhave/Surge/main/icon/jd.png"
+      ]
+    },
+    {
+      "id": "shallowhave_wskey_ql",
+      "name": "京东 WSKEY 青龙同步",
+      "keys": [
+        "wskeyList",
+        "ql_url",
+        "ql_client_id",
+        "ql_client_secret",
+        "ql_token",
+        "ql_token_expires"
+      ],
+      "descs_html": [
+        "<h4 align=\"center\">手动将 BoxJS 中的京东 WSKEY 同步到青龙面板</h4>",
+        "<p style=\"text-align: center;\">⚠️ 注意:此功能为手动同步,需在获取 WSKEY 后点击下方按钮触发同步</p>",
+        "<h4 align=\"center\">使用说明请查看 <a href=\"https://github.com/Shallowhave/Surge/tree/main/boxjs\">GitHub 文档</a></h4>"
+      ],
+      "settings": [
+        {
+          "id": "ql_url",
+          "name": "青龙面板地址",
+          "val": "",
+          "type": "text",
+          "placeholder": "http://192.168.1.100:5700",
+          "desc": "青龙面板的完整地址，如 http://192.168.1.100:5700"
+        },
+        {
+          "id": "ql_client_id",
+          "name": "青龙 Client ID",
+          "val": "",
+          "type": "text",
+          "placeholder": "请输入 Client ID",
+          "desc": "在青龙面板系统设置-应用设置中创建应用后获取"
+        },
+        {
+          "id": "ql_client_secret",
+          "name": "青龙 Client Secret",
+          "val": "",
+          "type": "text",
+          "placeholder": "请输入 Client Secret",
+          "desc": "在青龙面板系统设置-应用设置中创建应用后获取"
+        },
+        {
+          "id": "wskeyList",
+          "name": "WSKEY 列表",
+          "val": "",
+          "type": "textarea",
+          "autoGrow": true,
+          "rows": 5,
+          "desc": "存储的 WSKEY 列表，JSON 格式"
+        }
+      ],
+      "scripts": [
+        {
+          "name": "同步 WSKEY 到青龙",
+          "script": "https://raw.githubusercontent.com/Shallowhave/Surge/main/Script/wskey_ql_sync.js"
+        },
+        {
+          "name": "清空 WSKEY 列表",
+          "script": "https://raw.githubusercontent.com/Shallowhave/Surge/main/Script/wskey_clear.js"
+        }
+      ],
+      "author": "@byhooi",
+      "repo": "https://github.com/Shallowhave/Surge",
+      "icons": [
+        "https://raw.githubusercontent.com/Shallowhave/Surge/main/icon/jd.png",
+        "https://raw.githubusercontent.com/Shallowhave/Surge/main/icon/jd.png"
+      ]
+    },
+    {
+      "id": "shallowhave_videourl",
+      "name": "跳绳",
+      "keys": [
+        "DEFAULT_REQUIRED_QUALIFIED_COUNT",
+        "QUALIFIED_THRESHOLD",
+        "EXCELLENT_THRESHOLD",
+        "videourl_logs"
+      ],
+      "descs_html": [
+        "<h4 align=\"center\">配置 Script/VideoUrl.js 的判定阈值</h4>",
+        "<p>统计记录由脚本写入本地存储 <code>videourl_logs</code>，供捷径读取，不在此展示。</p>"
+      ],
+      "settings": [
+        {
+          "id": "DEFAULT_REQUIRED_QUALIFIED_COUNT",
+          "name": "默认合格次数",
+          "val": 3,
+          "type": "number",
+          "desc": "对应 DEFAULT_REQUIRED_QUALIFIED_COUNT，满足多少次合格视为通过。"
+        },
+        {
+          "id": "QUALIFIED_THRESHOLD",
+          "name": "达标跳绳数阈值",
+          "val": 195,
+          "type": "number",
+          "desc": "对应 QUALIFIED_THRESHOLD，一分钟跳绳数达到该值计为合格。"
+        },
+        {
+          "id": "EXCELLENT_THRESHOLD",
+          "name": "优秀跳绳数阈值",
+          "val": 200,
+          "type": "number",
+          "desc": "对应 EXCELLENT_THRESHOLD，一分钟跳绳数达到该值计为优秀。"
+        }
+      ],
+      "author": "@byhooi",
+      "repo": "https://github.com/Shallowhave/Surge",
+      "icons": [
+        "https://raw.githubusercontent.com/Shallowhave/Surge/main/icon/tiaosheng.png",
+        "https://raw.githubusercontent.com/Shallowhave/Surge/main/icon/tiaosheng.png"
+      ]
+    },
+    {
+      "id": "tuhu_token_manager",
+      "name": "途虎养车 Token 管理",
+      "keys": [
+        "tuhu_token"
+      ],
+      "descs_html": [
+        "<h4 align=\"center\">管理 Script/tuhu.js 捕获的 Token</h4>",
+        "<p>脚本会自动写入持久化存储，也可以在此手动更新 Token。</p>"
+      ],
+      "settings": [
+        {
+          "id": "tuhu_token",
+          "name": "Token",
+          "val": "",
+          "type": "textarea",
+          "autoGrow": true,
+          "rows": 4,
+          "desc": "Script/tuhu.js 自动捕获的 Token，可在此手动修改"
+        }
+      ],
+      "author": "@byhooi",
+      "repo": "https://github.com/Shallowhave/Surge",
+      "icons": [
+        "https://raw.githubusercontent.com/Shallowhave/Surge/main/icon/tuhu.png",
+        "https://raw.githubusercontent.com/Shallowhave/Surge/main/icon/tuhu.png"
+      ]
+    },
+    {
+      "id": "shallowhave_naixue_sign",
+      "name": "奈雪点单签到",
+      "author": "@byhooi",
+      "repo": "https://github.com/Shallowhave/Surge",
+      "icons": [
+        "https://raw.githubusercontent.com/Shallowhave/Surge/main/icon/naixue.png",
+        "https://raw.githubusercontent.com/Shallowhave/Surge/main/icon/naixue.png"
+      ],
+      "keys": [
+        "shallowhave_naixue_state",
+        "shallowhave_naixue_sign_key"
+      ],
+      "descs_html": [
+        "<p>安装 naixue_sign.sgmodule 后，在微信中打开奈雪点单小程序“我的 - 签到”页面即可捕获 accessToken 与门店参数，默认每日 9:15 自动签到。</p>",
+        "<p>签到签名在本地按小程序前端算法重新计算，不需要重放抓包请求。store 中含凭证，请勿分享；清空为 {} 可移除，重新打开小程序即可再次抓取。</p>"
+      ],
+      "settings": [
+        {
+          "id": "shallowhave_naixue_state",
+          "name": "凭证与门店参数（含敏感凭证）",
+          "val": "{}",
+          "type": "textarea",
+          "autoGrow": true,
+          "rows": 8,
+          "desc": "自动维护的 JSON。token 为 accessToken，params 含 brand/storeId 等门店信息，lastResult/lastSignDate 为最近结果，lastConditionRaw/lastRecordsRaw 为签到状态接口的原始响应样本。清空为 {} 可移除账号，之后重新打开小程序抓取。"
+        },
+        {
+          "id": "shallowhave_naixue_sign_key",
+          "name": "签名 Key 覆盖（可选）",
+          "val": "",
+          "type": "text",
+          "placeholder": "留空表示按品牌与版本自动选择",
+          "desc": "仅在服务端更换签名 Key、签到提示 request sign is not valid 时填写。填写后优先使用该值。"
+        }
+      ],
+      "scripts": [
+        {
+          "name": "手动执行奈雪签到",
+          "script": "https://raw.githubusercontent.com/Shallowhave/Surge/main/Script/naixue_sign.js",
+          "script_timeout": 60
+        }
+      ]
+    },
+    {
+      "id": "shallowhave_lggov_sign",
+      "name": "龙岗图书馆多账号签到",
+      "author": "@byhooi",
+      "repo": "https://github.com/Shallowhave/Surge",
+      "icons": [
+        "https://raw.githubusercontent.com/Shallowhave/Surge/main/icon/lglibrary.png",
+        "https://raw.githubusercontent.com/Shallowhave/Surge/main/icon/lglibrary.png"
+      ],
+      "keys": [
+        "shallowhave_lggov_accounts",
+        "shallowhave_lggov_lock"
+      ],
+      "descs_html": [
+        "<p>安装 lggov_sign.sgmodule 后，逐个登录或切换读者证并进入“我的”页面。账号按读者证号独立保存，默认每日 8:20 签到、每 12 小时尝试续期。</p>",
+        "<p>Token 已观察到的有效窗口约 16 小时 40 分钟，续期不能保证永久有效。失效时重新登录捕获。账号 JSON 含登录凭证，请勿分享；enabled 改为 false 可停用，删除整个账号对象可移除。</p>"
+      ],
+      "settings": [
+        {
+          "id": "shallowhave_lggov_accounts",
+          "name": "账号列表（含敏感凭证）",
+          "val": "[]",
+          "type": "textarea",
+          "autoGrow": true,
+          "rows": 8,
+          "desc": "自动捕获的 JSON 数组。请勿修改 cardno、token、expiresAt；enabled=false 停用账号；lastResult 为最近结果，lastSignDate 为最近确认成功的北京时间日期。清空为 [] 可移除全部账号。"
+        },
+        {
+          "id": "shallowhave_lggov_lock",
+          "name": "任务锁（自动维护）",
+          "val": "",
+          "type": "text",
+          "desc": "通常不要修改；任务结束自动清理，异常中断后 150 秒失效。只有提示锁数据损坏且没有任务运行时才清空此项。"
+        }
+      ],
+      "scripts": [
+        {
+          "name": "手动执行多账号签到",
+          "script": "https://raw.githubusercontent.com/Shallowhave/Surge/main/Script/lggov_sign.js",
+          "script_timeout": 120
+        },
+        {
+          "name": "手动续期全部启用账号",
+          "script": "https://raw.githubusercontent.com/Shallowhave/Surge/main/Script/lggov_refresh.js",
+          "script_timeout": 120
+        }
+      ]
+    },
+    {
+      "id": "shallowhave_surge",
+      "name": "Surge通用重放模块",
+      "author": "@byhooi",
+      "repo": "https://github.com/Shallowhave/Surge",
+      "icons": [
+        "https://raw.githubusercontent.com/githubdulong/Script/master/Images/Surge_logo.png",
+        "https://raw.githubusercontent.com/githubdulong/Script/master/Images/Surge_logo.png"
+      ],
+      "keys": [
+        "shallowhave_surge_retry",
+        "@shallowhave.record"
+      ],
+      "scripts": [
+        {
+          "name": "手动执行多账号重放(填写ckName，保存，执行)",
+          "script": "https://raw.githubusercontent.com/Shallowhave/Surge/main/Script/surgeRecordMulti.js"
+        }
+      ],
+      "settings": [
+        {
+          "id": "shallowhave_surge_retry",
+          "name": "ckName",
+          "val": "",
+          "type": "text",
+          "autoGrow": true,
+          "desc": "填入需要运行重放模块的ckName"
+        }
+      ]
+    },
+    {
+      "id": "shallowhave_honda_sign",
+      "name": "东风本田签到",
+      "author": "@byhooi",
+      "repo": "https://github.com/Shallowhave/Surge",
+      "icons": [
+        "https://raw.githubusercontent.com/Shallowhave/Surge/main/icon/dfbt.png",
+        "https://raw.githubusercontent.com/Shallowhave/Surge/main/icon/dfbt.png"
+      ],
+      "keys": [
+        "shallowhave_honda_phone",
+        "shallowhave_honda_code",
+        "shallowhave_honda_account"
+      ],
+      "descs_html": [
+        "<p>安装 honda_sign.sgmodule 后使用。网关已强制「新鲜时间戳 + SHA512 签名」，旧抓包重放会返回 1121/174/178，所以本脚本不再重放抓包，而是用官方 H5 的 appid/appkey 自行签名。</p>",
+        "<p>首次登录：填手机号 → 运行「登录 / 签到」脚本收取验证码 → 把验证码填进「短信验证码」再运行一次。验证码用完自动清空，Token 与 uuid 保存在「账号数据」里。</p>",
+        "<p>Token 失效（返回 1001/147）会自动清空并通知，手动运行一次即可重新获取验证码。清空「账号数据」可强制重新登录。请注意令牌与手机号属于个人凭证，不要外传。</p>"
+      ],
+      "settings": [
+        {
+          "id": "shallowhave_honda_phone",
+          "name": "手机号",
+          "val": "",
+          "type": "text",
+          "desc": "注册东风本田账号的手机号，仅保存在本机，用于接收短信验证码。"
+        },
+        {
+          "id": "shallowhave_honda_code",
+          "name": "短信验证码",
+          "val": "",
+          "type": "text",
+          "desc": "收到短信后填这里，再运行一次脚本即完成登录；登录成功后脚本会自动清空该字段。"
+        },
+        {
+          "id": "shallowhave_honda_account",
+          "name": "账号数据（自动维护）",
+          "val": "",
+          "type": "textarea",
+          "autoGrow": true,
+          "rows": 6,
+          "desc": "脚本写入的 telephone / uuid / token / updatedAt，请勿手改；清空会强制重新登录。"
+        }
+      ],
+      "scripts": [
+        {
+          "name": "登录 / 签到",
+          "script": "https://raw.githubusercontent.com/Shallowhave/Surge/main/Script/honda_sign.js",
+          "script_timeout": 120
+        }
+      ]
+    },
+    {
+      "id": "shallowhave_yinli_sign",
+      "name": "印享星签到",
+      "author": "@byhooi",
+      "repo": "https://github.com/Shallowhave/Surge",
+      "icons": [
+        "https://raw.githubusercontent.com/Shallowhave/Surge/main/icon/yxx.png",
+        "https://raw.githubusercontent.com/Shallowhave/Surge/main/icon/yxx.png"
+      ],
+      "keys": [
+        "shallowhave_yinli_state",
+        "shallowhave_yinli_plazas"
+      ],
+      "descs_html": [
+        "<p>安装 yinli_sign.sgmodule 后，在微信里打开一次「印享星」（印力）小程序任意页面，脚本会抓到 token、会员号与商场代码，默认每日 9:40 自动签到。</p>",
+        "<p>签到记录跨商场共享（每天只能签一次）。默认签龙城万科里（签到奖励 5 分）；深圳另一个有活动的商场是坂田万科广场，想换/比较就去「候选商场」里填，脚本会查各自的当日奖励并签积分多的那个。</p>",
+        "<p>小程序的带 body 请求需要 AES 加密 + 签名，无法脱离小程序复现；但签到接口在不带 body 时会跳过这套校验，所以脚本用空 body 请求完成签到，不需要小程序前端的密钥。</p>",
+        "<p>store 中含 token 等凭证，请勿分享；清空为 {} 后重新打开小程序即可再次抓取。token 失效（返回 100001）会通知重新抓取。</p>"
+      ],
+      "settings": [
+        {
+          "id": "shallowhave_yinli_state",
+          "name": "凭证与会员参数（含敏感凭证）",
+          "val": "{}",
+          "type": "textarea",
+          "autoGrow": true,
+          "rows": 8,
+          "desc": "自动维护的 JSON：token、memberId、phoneNumber、plazaCode、headers、lastResult、lastSignDate 等。清空为 {} 可移除账号，之后重新打开小程序抓取。"
+        },
+        {
+          "id": "shallowhave_yinli_plazas",
+          "name": "候选商场（可选）",
+          "val": "",
+          "type": "text",
+          "placeholder": "留空 = 只签龙城万科里",
+          "desc": "逗号分隔，填 plazaCode 或商场名称都行（如「坂田万科广场」或 G002Z008C0006）。留空表示只签龙城万科里；填多个会比较当日签到奖励，签积分多的那个。名称只认逗号/分号/换行分隔，不按空格切（商场名自带空格）。"
+        }
+      ],
+      "scripts": [
+        {
+          "name": "手动执行印享星签到",
+          "script": "https://raw.githubusercontent.com/Shallowhave/Surge/main/Script/yinli_sign.js",
+          "script_timeout": 60
+        }
+      ]
+    },
+    {
+      "id": "shallowhave_anyrouter_sign",
+      "name": "AnyRouter 签到",
+      "author": "@byhooi",
+      "repo": "https://github.com/Shallowhave/Surge",
+      "keys": [
+        "shallowhave_anyrouter_accounts",
+        "shallowhave_anyrouter_last_result"
+      ],
+      "descs_html": [
+        "<p>安装 anyrouter_sign.sgmodule 后，在已信任 Surge 证书的设备上登录 anyrouter.top，打开「个人设置」或刷新控制台，脚本会校验 <code>/api/user/auth/refresh</code> 与 <code>/api/user/self</code> 的响应并保存账号（最多 10 个），默认每日 9:30 自动签到。</p>",
+        "<p>站点 v1.0.0-rc.52 起改为「刷新凭证换 access_token」：长期保存 <code>new_api_refresh</code> cookie，access_token 只有 15 分钟，脚本会自动续期并把服务端轮换后的新值写回。</p>",
+        "<p>签到走 <code>POST /api/user/checkin</code>，先查 <code>GET /api/user/checkin?month=</code> 判断今日是否已签；遇到阿里云 WAF 动态验证会在本地解出 cookie 后重试，不执行下发脚本。凭证含 refresh，请勿分享。</p>",
+        "<p>每次签到结束会把结果写入「最近一次签到结果」，通知被划掉也能在 BoxJS 里回看。</p>"
+      ],
+      "settings": [
+        {
+          "id": "shallowhave_anyrouter_accounts",
+          "name": "账号凭证（含敏感 session）",
+          "val": "{}",
+          "type": "textarea",
+          "autoGrow": true,
+          "rows": 8,
+          "desc": "自动维护的 JSON：version 2 与 accounts[]（每项含 id、refresh、session、userAgent、displayName、accessToken、accessExpiresAt）。旧版 v1 凭证已失效，清空为 {} 后重新登录抓取。"
+        },
+        {
+          "id": "shallowhave_anyrouter_last_result",
+          "name": "最近一次签到结果（只读）",
+          "val": "",
+          "type": "textarea",
+          "autoGrow": true,
+          "rows": 6,
+          "desc": "脚本每次签到后自动写入，含时间、结论、每账号的结果与额度，不依赖日志。清空也不会影响签到，下次运行会重新写入。"
+        }
+      ],
+      "scripts": [
+        {
+          "name": "手动执行 AnyRouter 签到",
+          "script": "https://raw.githubusercontent.com/Shallowhave/Surge/main/Script/anyrouter_sign.js",
+          "script_timeout": 300
+        }
+      ]
+    },
+    {
+      "id": "shallowhave_pptc_sign",
+      "name": "PP停车签到",
+      "author": "@byhooi",
+      "repo": "https://github.com/Shallowhave/Surge",
+      "keys": [
+        "shallowhave_pptc_state"
+      ],
+      "descs_html": [
+        "<p>安装 pptc_sign.sgmodule 后，在微信中打开一次「PP停车」小程序任意页面，脚本会接住请求里的 <code>Authorization: Bearer</code> token，默认每日 9:10 与 21:10 自动签到。</p>",
+        "<p>签到走 <code>GET /rest/2.0/bonus/reward/acquire</code>，先查 <code>task/status</code> 判断当日是否已签（<code>cycle[].progress &gt; 0</code> 视为已签），已签就跳过，不重复提交。</p>",
+        "<p>token 由微信登录通道下发、不经过 HTTPS，脚本无法自行获取；响应头也不下发新 token（2026-12-05 抓包确认），<strong>无法自动续期</strong>。失效时会通知「凭证已失效」，重新打开一次小程序即可自动续上。state 里的 <code>lastTokenLifeHours</code> 可看出上一代 token 活了多久。store 中含 token，请勿分享。</p>"
+      ],
+      "settings": [
+        {
+          "id": "shallowhave_pptc_state",
+          "name": "凭证与签到状态（含敏感 token）",
+          "val": "{}",
+          "type": "textarea",
+          "autoGrow": true,
+          "rows": 8,
+          "desc": "自动维护的 JSON：token、appId、lastSignDate、lastResult、lastRunAt 等。清空为 {} 可移除账号，之后重新打开小程序抓取。"
+        }
+      ],
+      "scripts": [
+        {
+          "name": "手动执行 PP停车签到",
+          "script": "https://raw.githubusercontent.com/Shallowhave/Surge/main/Script/pptc_sign.js",
+          "script_timeout": 60
+        }
+      ]
+    }
+  ]
+}

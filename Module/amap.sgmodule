@@ -1,0 +1,14 @@
+#!name=高德打车签到
+#!desc=高德打车每日自动签到，高德打车福利中心获取 Cookie ，填写模块参数可禁用脚本。
+#!arguments=定时签到:22 8 * * *,禁用脚本:高德打车获取Cookie,禁用MITM:hostname
+#!arguments-desc=定时签到：Cron表达式，默认每日 8:22 执行。\n\n禁用脚本：禁用获取授权脚本，输入 # 表示禁用。\n\n禁用MITM：禁用MITM主机名，输入 # 表示禁用。
+#!category=🎈 Bingo
+#!system=ios
+
+[MITM]
+{{{禁用MITM}}} = %APPEND% *.amap.com
+
+[Script]
+{{{禁用脚本}}} = type=http-response,pattern=^https:\/\/m5(-zb)?\.amap\.com\/ws\/yuece\/(act|openapi)\/(activity\/current\/)?query,requires-body=1,script-path=https://raw.githubusercontent.com/wf021325/qx/master/task/ampDache.js
+
+高德打车 = type=cron,cronexp="{{{定时签到}}}",script-path=https://raw.githubusercontent.com/wf021325/qx/master/task/ampDache.js,timeout=60,wake-system=1,script-update-interval=0

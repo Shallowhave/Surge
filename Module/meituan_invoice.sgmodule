@@ -1,0 +1,17 @@
+#!name=自动提取美团发票
+#!desc=捕获美团发票 PNG 链接并发送通知以便保存到相册
+#!category=🎈 Bingo
+#!system=ios
+
+[Script]
+# 获取美团发票
+美团发票提取 = type=http-request,pattern=^https:\/\/s3plus-hl01\.sankuai\.com\/common-invoice-file\/.+\.png,requires-body=0,max-size=0,script-path=https://raw.githubusercontent.com/Shallowhave/Surge/main/Script/meituan_invoice.js,script-update-interval=0
+
+# 获取发票列表供快捷指令读取
+获取美团发票API = type=http-request,pattern=^http:\/\/meituan\.invoice\.local\/get$,requires-body=0,max-size=0,script-path=https://raw.githubusercontent.com/Shallowhave/Surge/main/Script/invoice_api.js,script-update-interval=0,argument=meituan_invoices_batch
+
+# 清空发票列表
+清空美团发票API = type=http-request,pattern=^http:\/\/meituan\.invoice\.local\/clear$,requires-body=0,max-size=0,script-path=https://raw.githubusercontent.com/Shallowhave/Surge/main/Script/invoice_api.js,script-update-interval=0,argument=meituan_invoices_batch
+
+[MITM]
+hostname = %APPEND% s3plus-hl01.sankuai.com
