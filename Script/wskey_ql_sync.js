@@ -1,6 +1,6 @@
-// 青龙面板 WSKEY 同步脚本 v1.8.4
+// 青龙面板 WSKEY 同步脚本 v1.8.6
 const SCRIPT_NAME = '青龙 WSKEY 同步';
-const SCRIPT_VERSION = '1.8.5';
+const SCRIPT_VERSION = '1.8.6';
 const QL_API = {
   LOGIN: '/open/auth/token',
   ENVS: '/open/envs',
@@ -80,7 +80,9 @@ class QLPanel {
   // 检查配置是否完整
   checkConfig() {
     if (!this.baseUrl || !this.clientId || !this.clientSecret) {
-      throw new Error('❌ 青龙面板配置不完整，请检查配置');
+      const message = '❌ 青龙面板配置不完整，请检查配置';
+      this.$.log(message);
+      throw new Error(message);
     }
     // 移除末尾的斜杠
     this.baseUrl = this.baseUrl.replace(/\/$/, '');
@@ -138,7 +140,7 @@ class QLPanel {
       }
     } catch (error) {
       this.invalidateToken();
-      this.$.log(`❌ 获取 Token 失败: ${error.message}`);
+      this.$.log(`❌ 获取 Token 失败`);
       throw error;
     }
   }
@@ -170,7 +172,7 @@ class QLPanel {
       }
       throw new Error(response?.message || '获取环境变量失败');
     } catch (error) {
-      this.$.log(`❌ 获取环境变量失败: ${error.message}`);
+      this.$.log(`❌ 获取环境变量失败`);
       throw error;
     }
   }
@@ -200,7 +202,7 @@ class QLPanel {
       }
       throw new Error(response?.message || '添加环境变量失败');
     } catch (error) {
-      this.$.log(`❌ 添加环境变量失败: ${error.message}`);
+      this.$.log(`❌ 添加环境变量失败`);
       throw error;
     }
   }
@@ -245,7 +247,7 @@ class QLPanel {
       }
       throw new Error(response?.message || '更新环境变量失败');
     } catch (error) {
-      this.$.log(`❌ 更新环境变量失败: ${error.message}`);
+      this.$.log(`❌ 更新环境变量失败`);
       throw error;
     }
   }
@@ -296,7 +298,7 @@ class QLPanel {
       }
       throw new Error(response?.message || '删除环境变量失败');
     } catch (error) {
-      this.$.log(`❌ 删除环境变量失败: ${error.message}`);
+      this.$.log(`❌ 删除环境变量失败`);
       throw error;
     }
   }
@@ -325,7 +327,7 @@ class QLPanel {
       }
       throw new Error(response?.message || '启用环境变量失败');
     } catch (error) {
-      this.$.log(`❌ 启用环境变量失败: ${error.message}`);
+      this.$.log(`❌ 启用环境变量失败`);
       throw error;
     }
   }
@@ -346,11 +348,9 @@ class QLPanel {
       throw new Error(`❌ 不支持的请求方法: ${method}`);
     }
 
+    // 请求地址、请求体与响应体可能包含凭证，仅记录请求方法。
     if (debug) {
-      this.$.log(`🔍 调试 - 请求方法: ${method}, URL: ${requestOptions.url}`);
-      if (requestOptions.body) {
-        this.$.log(`🔍 调试 - 请求 Body: ${requestOptions.body}`);
-      }
+      this.$.log(`🔍 调试 - 请求方法: ${method}`);
     }
 
     await this.applyRequestThrottle();
@@ -371,8 +371,8 @@ class QLPanel {
         }
 
         if (debug) {
-          this.$.log(`🔍 调试 - 响应状态: ${response?.status || response?.statusCode || '未知'}`);
-          this.$.log(`🔍 调试 - 响应数据: ${typeof parsed === 'object' ? JSON.stringify(parsed) : String(parsed)}`);
+          const statusCode = response?.status ?? response?.statusCode;
+          this.$.log(`🔍 调试 - 响应状态: ${Number.isInteger(statusCode) ? statusCode : '未知'}`);
         }
 
         resolve({
@@ -389,9 +389,9 @@ class QLPanel {
       }
     }).catch(error => {
       if (debug) {
-        this.$.log(`🔍 调试 - 请求异常: ${error.message || JSON.stringify(error)}`);
+        this.$.log('🔍 调试 - 请求异常');
       } else {
-        this.$.log(`❌ 请求失败: ${error.message || error}`);
+        this.$.log('❌ 请求失败');
       }
       throw error;
     });
@@ -420,7 +420,7 @@ class QLPanel {
     }
 
     if (code && code !== 200 && !debug) {
-      this.$.log(`⚠️ 接口返回异常 code=${code}: ${body?.message || '未知错误'}`);
+      this.$.log(`⚠️ 接口返回异常${Number.isInteger(code) ? ` code=${code}` : ''}`);
     }
 
     return body;
@@ -442,9 +442,8 @@ Env.prototype.log = function (...messages) {
   console.log(messages.join('\n'));
 };
 
-Env.prototype.logErr = function (err) {
-  const errorMessage = err?.stack || err?.message || String(err);
-  this.log("", `❗️${this.name}, 错误!`, errorMessage);
+Env.prototype.logErr = function () {
+  this.log("", `❗️${this.name}, 执行出错`);
 };
 
 Env.prototype.getdata = function (key) {
@@ -515,7 +514,7 @@ async function main() {
       const { userName, cookie } = item;
 
       if (!userName || !cookie) {
-        $.log(`⚠️ 跳过无效数据: ${JSON.stringify(item)}`);
+        $.log('⚠️ 跳过一条无效数据');
         skipCount++;
         continue;
       }
@@ -535,20 +534,20 @@ async function main() {
       if (existingEnv) {
         // 检查值是否相同
         if (existingEnv.value === envValue) {
-          $.log(`⏭️ 跳过 ${compareKey}: 值未变化`);
+          $.log('⏭️ 跳过一条记录：值未变化');
           skipCount++;
         } else {
           // 更新环境变量
-          $.log(`🔄 更新 ${compareKey}...`);
+          $.log('🔄 正在更新一条记录...');
           await ql.updateEnv(existingEnv, envName, envValue, envRemarks);
-          $.log(`✅ 更新成功: ${compareKey}`);
+          $.log('✅ 更新成功');
           updateCount++;
         }
       } else {
         // 添加新的环境变量
-        $.log(`➕ 添加 ${compareKey}...`);
+        $.log('➕ 正在添加一条记录...');
         await ql.addEnv(envName, envValue, envRemarks);
-        $.log(`✅ 添加成功: ${compareKey}`);
+        $.log('✅ 添加成功');
         addCount++;
       }
 
@@ -560,9 +559,9 @@ async function main() {
     messages.push('🎉 同步完成!');
     messages.push(`📊 新增: ${addCount} | 更新: ${updateCount} | 跳过: ${skipCount}`);
 
-  } catch (error) {
-    $.logErr(error);
-    messages.push(`❌ 同步失败: ${error.message}`);
+  } catch {
+    $.logErr();
+    messages.push('❌ 同步失败，请查看执行日志');
   } finally {
     // 发送通知
     if (messages.length > 0) {
@@ -575,7 +574,7 @@ async function main() {
 }
 
 // 执行脚本
-main().catch(err => {
-  console.log(`❌ 脚本执行出错: ${err.message || err}`);
+main().catch(() => {
+  console.log('❌ 脚本执行出错');
   $done();
 });
