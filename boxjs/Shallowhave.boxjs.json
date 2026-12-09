@@ -74,7 +74,7 @@
           "script": "https://raw.githubusercontent.com/Shallowhave/Surge/main/Script/jdcookie_clear.js"
         }
       ],
-      "author": "@byhooi",
+      "author": "@Shallowhave",
       "repo": "https://github.com/Shallowhave/Surge",
       "icons": [
         "https://raw.githubusercontent.com/Shallowhave/Surge/main/icon/jd.png",
@@ -142,7 +142,7 @@
           "script": "https://raw.githubusercontent.com/Shallowhave/Surge/main/Script/wskey_clear.js"
         }
       ],
-      "author": "@byhooi",
+      "author": "@Shallowhave",
       "repo": "https://github.com/Shallowhave/Surge",
       "icons": [
         "https://raw.githubusercontent.com/Shallowhave/Surge/main/icon/jd.png",
@@ -185,7 +185,7 @@
           "desc": "对应 EXCELLENT_THRESHOLD，一分钟跳绳数达到该值计为优秀。"
         }
       ],
-      "author": "@byhooi",
+      "author": "@Shallowhave",
       "repo": "https://github.com/Shallowhave/Surge",
       "icons": [
         "https://raw.githubusercontent.com/Shallowhave/Surge/main/icon/tiaosheng.png",
@@ -213,7 +213,7 @@
           "desc": "Script/tuhu.js 自动捕获的 Token，可在此手动修改"
         }
       ],
-      "author": "@byhooi",
+      "author": "@Shallowhave",
       "repo": "https://github.com/Shallowhave/Surge",
       "icons": [
         "https://raw.githubusercontent.com/Shallowhave/Surge/main/icon/tuhu.png",
@@ -223,7 +223,7 @@
     {
       "id": "shallowhave_naixue_sign",
       "name": "奈雪点单签到",
-      "author": "@byhooi",
+      "author": "@Shallowhave",
       "repo": "https://github.com/Shallowhave/Surge",
       "icons": [
         "https://raw.githubusercontent.com/Shallowhave/Surge/main/icon/naixue.png",
@@ -267,7 +267,7 @@
     {
       "id": "shallowhave_lggov_sign",
       "name": "龙岗图书馆多账号签到",
-      "author": "@byhooi",
+      "author": "@Shallowhave",
       "repo": "https://github.com/Shallowhave/Surge",
       "icons": [
         "https://raw.githubusercontent.com/Shallowhave/Surge/main/icon/lglibrary.png",
@@ -315,7 +315,7 @@
     {
       "id": "shallowhave_surge",
       "name": "Surge通用重放模块",
-      "author": "@byhooi",
+      "author": "@Shallowhave",
       "repo": "https://github.com/Shallowhave/Surge",
       "icons": [
         "https://raw.githubusercontent.com/githubdulong/Script/master/Images/Surge_logo.png",
@@ -345,7 +345,7 @@
     {
       "id": "shallowhave_honda_sign",
       "name": "东风本田签到",
-      "author": "@byhooi",
+      "author": "@Shallowhave",
       "repo": "https://github.com/Shallowhave/Surge",
       "icons": [
         "https://raw.githubusercontent.com/Shallowhave/Surge/main/icon/dfbt.png",
@@ -397,7 +397,7 @@
     {
       "id": "shallowhave_yinli_sign",
       "name": "印享星签到",
-      "author": "@byhooi",
+      "author": "@Shallowhave",
       "repo": "https://github.com/Shallowhave/Surge",
       "icons": [
         "https://raw.githubusercontent.com/Shallowhave/Surge/main/icon/yxx.png",
@@ -443,7 +443,7 @@
     {
       "id": "shallowhave_anyrouter_sign",
       "name": "AnyRouter 签到",
-      "author": "@byhooi",
+      "author": "@Shallowhave",
       "repo": "https://github.com/Shallowhave/Surge",
       "keys": [
         "shallowhave_anyrouter_accounts",
@@ -486,7 +486,7 @@
     {
       "id": "shallowhave_pptc_sign",
       "name": "PP停车签到",
-      "author": "@byhooi",
+      "author": "@Shallowhave",
       "repo": "https://github.com/Shallowhave/Surge",
       "keys": [
         "shallowhave_pptc_state"

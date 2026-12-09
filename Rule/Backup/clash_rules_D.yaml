@@ -1,5 +1,5 @@
 # 更新时间: 2025/12/12 23:23:05
-# 规则数量：当前共 268 条规则
+# 规则数量：当前共 267 条规则
 payload:
   - DOMAIN-SUFFIX,0cicgw0mte7y.com
   - DOMAIN-SUFFIX,360zy.com
@@ -8,7 +8,6 @@ payload:
   - DOMAIN-SUFFIX,5hjmw44itn2c.com
   - DOMAIN-SUFFIX,a3mnntdcpumz.com
   - DOMAIN-SUFFIX,ampaeservices.com
-  - DOMAIN-SUFFIX,byhooi.tk
   - DOMAIN-SUFFIX,chinamobile.com
   - DOMAIN-SUFFIX,dbzy.tv
   - DOMAIN-SUFFIX,eucjzvub6vhr.com

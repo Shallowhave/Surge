@@ -5,7 +5,7 @@
  * 环境变量：TUHU_TOKEN、TUHU_BLACKBOX / CODESERVER_ADDRESS、CODESERVER_FUN、TUHU_BLACKBOX
  * 更新时间：2026-03-10
  * 原作者：@FoKit，修复blackBox参数 by @Sliverkiss
- * 修改：@byhooi（更新接口地址 GetInternalCenterInfo → GetRightsList）
+ * 接口更新：GetInternalCenterInfo → GetRightsList
 
 # BoxJs订阅：https://raw.githubusercontent.com/Shallowhave/Surge/main/boxjs/Shallowhave.boxjs.json
 
